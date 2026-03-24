@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +32,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -41,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import com.concordium.idapp.sdk.R
+import com.concordium.idapp.sdk.common.Constants
 import com.concordium.idapp.sdk.common.toDp
 import com.concordium.idapp.sdk.common.toPixels
  import com.concordium.idapp.sdk.ui.model.StepItem
@@ -50,6 +53,8 @@ import com.concordium.idapp.sdk.ui.theme.DarkGray
 import com.concordium.idapp.sdk.ui.theme.Grayish
 import com.concordium.idapp.sdk.ui.theme.Typography
 import com.concordium.idapp.sdk.ui.theme.White
+import androidx.core.net.toUri
+import android.content.Intent
 
 @Composable
 internal fun HeaderSection(onClose: () -> Unit, modifier: Modifier = Modifier) {
@@ -346,7 +351,9 @@ internal fun MatchCodeSection(
 internal fun PlayStoreSection(
     infoText: String,
     modifier: Modifier = Modifier,
+    playStoreLink: String = Constants.ID_APP_PLAY_STORE_LINK,
 ) {
+    val context = LocalContext.current
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -362,7 +369,14 @@ internal fun PlayStoreSection(
             color = DarkGray
         )
         Image(
-            modifier = Modifier.height(38.dp),
+            modifier = Modifier
+                .height(38.dp)
+                .clickable {
+                    val playStoreIntent = Intent(Intent.ACTION_VIEW, playStoreLink.toUri()).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(playStoreIntent)
+                },
             painter = painterResource(R.drawable.play_store_icon),
             contentDescription = infoText,
         )
