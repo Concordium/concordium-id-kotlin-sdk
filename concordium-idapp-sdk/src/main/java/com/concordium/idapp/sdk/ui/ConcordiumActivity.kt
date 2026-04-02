@@ -189,6 +189,7 @@ internal fun SdkScreen(
         BottomSection(
             step = uiState.journeyStep,
             codeText = uiState.codeText,
+            requestMethod = uiState.requestMethod,
         )
     }
 }
@@ -223,14 +224,17 @@ internal fun ContentSection(
 internal fun BottomSection(
     step: UserJourneyStep,
     codeText: String = "",
+    requestMethod: String = "",
 ) {
     when (step) {
         Connect -> PlayStoreSection(infoText = stringResource(R.string.info_text_play_store))
         IdVerification -> {
-            MatchCodeSection(
-                instruction = stringResource(R.string.message_match_code_in_IDapp),
-                codeText = codeText,
-            )
+            if (requestMethod != REQUEST_VP_V1) {
+                MatchCodeSection(
+                    instruction = stringResource(R.string.message_match_code_in_IDapp),
+                    codeText = codeText,
+                )
+            }
         }
 
         Account -> {}
